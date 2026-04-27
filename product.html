@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fragrance — The Daily Mist</title>
+  <meta name="description" content="A quietly composed luxury perfume by The Daily Mist." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="menu-btn icon-btn" aria-label="Menu">☰</button>
+      <nav class="nav-links"><a href="index.html">Home</a><a href="shop.html">Shop</a></nav>
+      <a href="index.html" class="brand">The Daily Mist</a>
+      <nav class="nav-links"><a href="quiz.html">Scent Quiz</a><a href="story.html">Our Story</a></nav>
+      <div class="header-actions">
+        <a href="shop.html" class="icon-btn" aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+    <div class="mobile-nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="quiz.html">Scent Quiz</a><a href="story.html">Our Story</a></div>
+  </header>
+
+  <main class="pd" id="pd"></main>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:2rem">
+      <p>© <span id="year"></span> The Daily Mist</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const id = new URLSearchParams(location.search).get("id") || PRODUCTS[0].id;
+    const p = PRODUCTS.find(x => x.id === id) || PRODUCTS[0];
+    document.title = p.name + " — The Daily Mist";
+
+    document.getElementById("pd").innerHTML = `
+      <a href="shop.html" style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.28em;color:rgba(47,58,44,0.6)">← Collection</a>
+      <div class="pd-grid">
+        <div class="pd-img"><img src="${p.image}" alt="${p.name}" /></div>
+        <div class="pd-info fade-up">
+          <p class="eyebrow">${p.family} · ${p.mood}</p>
+          <h1>${p.name}</h1>
+          <p class="desc">${p.tagline}.</p>
+
+          <div class="pd-block">
+            <p class="eyebrow" style="margin-bottom:0.5rem">Composition</p>
+            <div class="note-tags">${p.notes.map(n => `<span>${n}</span>`).join("")}</div>
+          </div>
+
+          <div class="pd-block" style="border-top:none;padding-top:0;margin-top:2rem">
+            <p class="eyebrow" style="margin-bottom:0.5rem">Format</p>
+            <div class="size-row" id="sizes">
+              <button class="size-btn" data-size="30ml">30ml</button>
+              <button class="size-btn active" data-size="50ml">50ml</button>
+              <button class="size-btn" data-size="100ml">100ml</button>
+            </div>
+          </div>
+
+          <div class="pd-buy">
+            <p class="price">$${p.price}</p>
+            <button class="btn-primary" id="add" style="min-width:180px">Add to bag</button>
+          </div>
+
+          <p style="margin-top:2rem;font-size:0.75rem;color:var(--muted);line-height:1.7">
+            Hand-blended in Provence · Aged 90 days in glass · Refillable vessel · Complimentary shipping over $120.
+          </p>
+        </div>
+      </div>`;
+
+    document.querySelectorAll("#sizes .size-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#sizes .size-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+      });
+    });
+    const addBtn = document.getElementById("add");
+    addBtn.addEventListener("click", () => {
+      addToCart(p.id);
+      addBtn.textContent = "✓ Added";
+      setTimeout(() => addBtn.textContent = "Add to bag", 1800);
+    });
+  </script>
+</body>
+</html>

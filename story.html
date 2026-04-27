@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Story — The Daily Mist</title>
+  <meta name="description" content="How a quiet house in Provence came to compose perfumes for the everyday ritual." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="menu-btn icon-btn" aria-label="Menu">☰</button>
+      <nav class="nav-links"><a href="index.html">Home</a><a href="shop.html">Shop</a></nav>
+      <a href="index.html" class="brand">The Daily Mist</a>
+      <nav class="nav-links"><a href="quiz.html">Scent Quiz</a><a href="story.html" class="active">Our Story</a></nav>
+      <div class="header-actions">
+        <a href="shop.html" class="icon-btn" aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+    <div class="mobile-nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="quiz.html">Scent Quiz</a><a href="story.html">Our Story</a></div>
+  </header>
+
+  <section class="story-hero">
+    <p class="eyebrow">Est. MMXXI · Provence</p>
+    <h1>A house composed in whispers.</h1>
+    <p>The Daily Mist began in a stone farmhouse outside Grasse, where afternoons smelled of sage drying on linen and citrus warming on the windowsill.</p>
+  </section>
+
+  <div class="container"><div class="story-img"><img src="assets/story.jpg" alt="The Daily Mist atelier in Provence" loading="lazy" /></div></div>
+
+  <section class="story-body">
+    <p class="lede">We make perfume the slow way. Every blend rests for ninety days in glass before it ever reaches a bottle. Nothing is forced. Nothing is loud.</p>
+    <p>Our perfumer, Léa, trained in Grasse and apprenticed for a decade in the maisons of the Riviera before deciding she wanted to make something quieter — something a person could wear to themselves, not at the world.</p>
+    <p>Each scent in the collection is composed of fewer than fifteen ingredients, almost all natural, sourced from growers we know by name. Our vessels are refillable. Our boxes are seeded paper. We ship carbon-neutral.</p>
+    <p>A perfume, we think, should be a small kindness — to yourself, to the room, to the person standing close enough to notice.</p>
+  </section>
+
+  <section style="text-align:center;padding-bottom:6rem">
+    <a href="shop.html" class="btn-primary">Discover the collection</a>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:2rem">
+      <p>© <span id="year"></span> The Daily Mist — Crafted slowly.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

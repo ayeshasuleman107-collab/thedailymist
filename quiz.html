@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scent Profile Quiz — The Daily Mist</title>
+  <meta name="description" content="Five gentle questions to find your perfect fragrance." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="menu-btn icon-btn" aria-label="Menu">☰</button>
+      <nav class="nav-links"><a href="index.html">Home</a><a href="shop.html">Shop</a></nav>
+      <a href="index.html" class="brand">The Daily Mist</a>
+      <nav class="nav-links"><a href="quiz.html" class="active">Scent Quiz</a><a href="story.html">Our Story</a></nav>
+      <div class="header-actions">
+        <a href="shop.html" class="icon-btn" aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+    <div class="mobile-nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="quiz.html">Scent Quiz</a><a href="story.html">Our Story</a></div>
+  </header>
+
+  <main class="quiz-page" id="quiz"></main>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:2rem">
+      <p>© <span id="year"></span> The Daily Mist — Crafted slowly.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const QUESTIONS = [
+      { q: "Which morning calls to you?", choices: [
+        { label: "Mist over a garden", family: "woody" },
+        { label: "Sun through linen", family: "citrus" },
+        { label: "Rain on warm stone", family: "amber" },
+        { label: "First snow at dawn", family: "floral" },
+      ]},
+      { q: "Pick a texture.", choices: [
+        { label: "Crushed sage leaves", family: "woody" },
+        { label: "Cool peony petals", family: "floral" },
+        { label: "Worn cashmere", family: "amber" },
+        { label: "Sun-warmed citrus rind", family: "citrus" },
+      ]},
+      { q: "Your ideal hour.", choices: [
+        { label: "Quiet morning, alone", family: "woody" },
+        { label: "Late afternoon light", family: "citrus" },
+        { label: "Soft pre-dawn", family: "floral" },
+        { label: "Candlelit evening", family: "amber" },
+      ]},
+      { q: "A scent should feel...", choices: [
+        { label: "Like a secret", family: "woody" },
+        { label: "Like a smile", family: "citrus" },
+        { label: "Like clean skin", family: "floral" },
+        { label: "Like an embrace", family: "amber" },
+      ]},
+      { q: "What do you keep close?", choices: [
+        { label: "Pressed herbs", family: "woody" },
+        { label: "Fresh flowers", family: "floral" },
+        { label: "Old letters", family: "amber" },
+        { label: "A pocket of sun", family: "citrus" },
+      ]},
+    ];
+
+    let step = 0;
+    let answers = [];
+    const root = document.getElementById("quiz");
+
+    function renderStep() {
+      if (step >= QUESTIONS.length) return renderResult();
+      const q = QUESTIONS[step];
+      const dots = QUESTIONS.map((_, i) => `<span class="${i <= step ? 'on' : ''}"></span>`).join("");
+      root.innerHTML = `
+        <div class="fade-up">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3rem">
+            <p class="eyebrow">Question ${step + 1} of ${QUESTIONS.length}</p>
+            <div class="quiz-progress">${dots}</div>
+          </div>
+          <h1 class="quiz-question">${q.q}</h1>
+          <div class="quiz-choices">
+            ${q.choices.map((c, i) => `<button class="quiz-choice" data-choice="${i}">${c.label}</button>`).join("")}
+          </div>
+          ${step > 0 ? `<button id="back" style="margin-top:2.5rem;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.28em;color:rgba(47,58,44,0.6)">← Back</button>` : ""}
+        </div>`;
+      root.querySelectorAll("[data-choice]").forEach(b => {
+        b.addEventListener("click", () => {
+          answers.push(QUESTIONS[step].choices[+b.dataset.choice]);
+          step++; renderStep();
+        });
+      });
+      const back = document.getElementById("back");
+      if (back) back.addEventListener("click", () => { answers.pop(); step--; renderStep(); });
+    }
+
+    function renderResult() {
+      const counts = {};
+      answers.forEach(a => counts[a.family] = (counts[a.family] || 0) + 1);
+      const top = Object.entries(counts).sort((a,b) => b[1]-a[1])[0][0];
+      const p = PRODUCTS.find(x => x.family === top) || PRODUCTS[0];
+      root.innerHTML = `
+        <div class="fade-up" style="text-align:center">
+          <p class="eyebrow">Your scent profile</p>
+          <h1 style="font-size:clamp(2.25rem,5vw,3.5rem);margin-top:1rem">You belong to <em style="color:var(--sage-deep);font-style:normal">${p.name}</em>.</h1>
+          <p style="margin-top:1.5rem;color:var(--muted);max-width:28rem;margin-left:auto;margin-right:auto">${p.tagline}.</p>
+          <div style="margin-top:3.5rem;display:grid;gap:2.5rem;grid-template-columns:1fr;align-items:center;text-align:left;max-width:48rem;margin-left:auto;margin-right:auto" class="result-grid">
+            <div style="aspect-ratio:4/5;background:var(--cream);overflow:hidden"><img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover" /></div>
+            <div>
+              <p class="eyebrow">Notes</p>
+              <ul style="list-style:none;margin-top:1rem;font-family:'Cormorant Garamond',serif;font-size:1.5rem">${p.notes.map(n => `<li>· ${n}</li>`).join("")}</ul>
+              <p style="margin-top:2rem;font-family:'Cormorant Garamond',serif;font-size:1.5rem">$${p.price}</p>
+              <div style="margin-top:2rem;display:flex;gap:0.75rem;flex-wrap:wrap">
+                <button class="btn-primary" id="add">Add to bag</button>
+                <a href="product.html?id=${p.id}" class="btn-primary" style="background:transparent;color:var(--ink);border:1px solid rgba(47,58,44,0.3)">Discover</a>
+              </div>
+            </div>
+          </div>
+          <button id="retake" style="margin-top:4rem;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.28em;color:rgba(47,58,44,0.6)">Retake the quiz</button>
+        </div>
+        <style>@media(min-width:768px){.result-grid{grid-template-columns:1fr 1fr !important}}</style>`;
+      document.getElementById("add").addEventListener("click", () => addToCart(p.id));
+      document.getElementById("retake").addEventListener("click", () => { step = 0; answers = []; renderStep(); });
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>

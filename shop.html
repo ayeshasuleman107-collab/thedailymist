@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop Fragrances — The Daily Mist</title>
+  <meta name="description" content="Browse our quietly composed collection of luxury perfumes." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="menu-btn icon-btn" aria-label="Menu">☰</button>
+      <nav class="nav-links"><a href="index.html">Home</a><a href="shop.html" class="active">Shop</a></nav>
+      <a href="index.html" class="brand">The Daily Mist</a>
+      <nav class="nav-links"><a href="quiz.html">Scent Quiz</a><a href="story.html">Our Story</a></nav>
+      <div class="header-actions">
+        <a href="shop.html" class="icon-btn" aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+    <div class="mobile-nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="quiz.html">Scent Quiz</a><a href="story.html">Our Story</a></div>
+  </header>
+
+  <section class="container" style="padding: 5rem 1.5rem 3rem">
+    <p class="eyebrow">The Collection</p>
+    <h1 style="font-size:clamp(2.75rem,6vw,4rem);margin-top:1rem;max-width:48rem">Every scent, a quiet companion.</h1>
+    <p style="margin-top:1.5rem;max-width:34rem;color:var(--muted)">Hand-blended in Provence and aged ninety days in glass. Choose a fragrance — or order a discovery set of all four.</p>
+  </section>
+
+  <section class="container" style="padding-bottom:7rem">
+    <div class="filters" id="filters">
+      <button class="active" data-filter="All">All</button>
+      <button data-filter="floral">Floral</button>
+      <button data-filter="woody">Woody</button>
+      <button data-filter="citrus">Citrus</button>
+    </div>
+    <div class="grid grid-3" id="grid"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div><h3>The Daily Mist</h3><p class="tag">Quiet fragrances composed with care. A daily ritual, bottled.</p></div>
+      <div><p class="eyebrow" style="margin-bottom:1rem">Shop</p><ul><li><a href="shop.html">All Fragrances</a></li><li><a href="quiz.html">Scent Quiz</a></li></ul></div>
+      <div><p class="eyebrow" style="margin-bottom:1rem">House</p><ul><li><a href="story.html">Our Story</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom"><p>© <span id="year"></span> The Daily Mist</p><p>Shipping worldwide</p></div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const grid = document.getElementById("grid");
+    function render(filter) {
+      const list = filter === "All" ? PRODUCTS : PRODUCTS.filter(p => p.family === filter);
+      grid.innerHTML = list.map(renderProductCard).join("");
+      bindAddButtons(grid);
+    }
+    render("All");
+    document.querySelectorAll("#filters button").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#filters button").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        render(b.dataset.filter);
+      });
+    });
+  </script>
+</body>
+</html>
